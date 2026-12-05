@@ -12,6 +12,7 @@ const REGION = 'auto';
 const SERVICE = 's3';
 const ATTEMPTS = 4;
 const RETRY_BASE_MS = 1000;
+const STALL_MS = 30_000;
 
 const hash = (data) => createHash('sha256').update(data).digest('hex');
 const hmac = (key, data) => createHmac('sha256', key).update(data).digest();
@@ -79,12 +80,47 @@ export function writeCredentials(file = WRITE_TOKEN_FILE) {
 
 export const retryable = (status) => status === 429 || status >= 500;
 
+export class Transient extends Error {}
+
 export async function withRetry(call, { attempts = ATTEMPTS, wait = sleep } = {}) {
   for (let attempt = 1; ; attempt++) {
-    const res = await call();
-    if (!retryable(res.status) || attempt === attempts) return res;
-    await res.body?.cancel();
-    await wait(RETRY_BASE_MS * 2 ** (attempt - 1));
+    try {
+      return await call();
+    } catch (e) {
+      if (!(e instanceof Transient) || attempt === attempts) throw e;
+      await wait(RETRY_BASE_MS * 2 ** (attempt - 1));
+    }
+  }
+}
+
+export async function fetchBody(url, init, stallMs) {
+  const abort = new AbortController();
+  let timer;
+  const watch = () => {
+    if (stallMs === undefined) return;
+    clearTimeout(timer);
+    timer = setTimeout(() => abort.abort(), stallMs);
+  };
+  watch();
+  try {
+    const res = await fetch(url, { ...init, signal: abort.signal });
+    if (retryable(res.status)) {
+      await res.body?.cancel();
+      throw new Transient(`${res.status}`);
+    }
+    if (!res.ok) throw new Error(`${res.status} ${(await res.text()).slice(0, 300)}`);
+    const chunks = [];
+    for await (const chunk of res.body ?? []) {
+      chunks.push(chunk);
+      watch();
+    }
+    return Buffer.concat(chunks);
+  } catch (e) {
+    if (abort.signal.aborted) throw new Transient(`no data for ${stallMs / 1000} s`, { cause: e });
+    if (e instanceof TypeError) throw new Transient(e.cause?.message ?? e.message, { cause: e });
+    throw e;
+  } finally {
+    clearTimeout(timer);
   }
 }
 
@@ -93,12 +129,14 @@ async function request(method, key, creds, body) {
   const host = `${creds.account}.r2.cloudflarestorage.com`;
   const path = `/${BUCKET}/${key}`;
   const headers = body ? { 'content-type': CONTENT_TYPES[key.split('.').pop()], 'content-length': body.length } : {};
-  const res = await withRetry(() => {
-    const signed = sign({ method, host, path, headers, payloadHash: hash(body ?? ''), date: new Date(), ...creds });
-    return fetch(`https://${host}${path}`, { method, headers: signed, body });
-  });
-  if (!res.ok) throw new Error(`R2 ${method} ${key}: ${res.status} ${(await res.text()).slice(0, 300)}`);
-  return res;
+  try {
+    return await withRetry(() => {
+      const signed = sign({ method, host, path, headers, payloadHash: hash(body ?? ''), date: new Date(), ...creds });
+      return fetchBody(`https://${host}${path}`, { method, headers: signed, body }, body ? undefined : STALL_MS);
+    });
+  } catch (e) {
+    throw new Error(`R2 ${method} ${key}: ${e.message}`, { cause: e });
+  }
 }
 
 export async function put(key, file, creds) {
@@ -106,6 +144,5 @@ export async function put(key, file, creds) {
 }
 
 export async function get(key, file, creds) {
-  const res = await request('GET', key, creds);
-  await writeFile(file, Buffer.from(await res.arrayBuffer()));
+  await writeFile(file, await request('GET', key, creds));
 }
