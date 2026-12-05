@@ -137,6 +137,7 @@ async function start(frame: HTMLElement) {
     });
   }
   const gl: MapLibre = await import(/* @vite-ignore */ new URL(maplibre, location.origin).href);
+  gl.setWorkerUrl(new URL(maplibreWorker, location.origin).href);
   const globeZoom = () => Math.log2((0.85 * Math.min(canvas.clientWidth, canvas.clientHeight) * Math.PI) / 512);
   const home = () => ({ center: [lon, lat] as [number, number], zoom: globeZoom() });
   const paint = () =>

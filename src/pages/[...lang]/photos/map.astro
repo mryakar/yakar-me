@@ -29,7 +29,7 @@ const series = await allSeries(lang);
 const places = cities.flatMap((c) => c.places);
 const middle = centre(places);
 const cityPoints = cities.map((c) => c.middle);
-const [mainFile, , workerFile] = MAPLIBRE_FILES;
+const [mainFile, workerFile] = MAPLIBRE_FILES;
 const control = 'flex size-11 items-center justify-center text-text transition-colors duration-200 hover:text-accent';
 const ogImage = await ogImagePathFor(sectionCard('map', lang));
 ---
