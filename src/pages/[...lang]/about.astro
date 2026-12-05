@@ -53,12 +53,14 @@ const bag = orderedGroups(
   about.filter((e) => e.kind === 'bag'),
   (item) => item.group,
 );
+const desk = about.filter((e) => e.kind === 'desk');
 
 const toc = [
   { id: 'timeline', label: t.timeline },
   { id: 'questions', label: t.questions },
   { id: 'languages', label: t.languages },
   { id: 'bag', label: t.bag },
+  { id: 'desk', label: t.desk },
   { id: 'feeds', label: t.feeds },
   { id: 'contact', label: t.contact },
 ];
@@ -194,6 +196,21 @@ const ogImage = await ogImagePathFor(sectionCard('about', lang));
               </div>
             ))}
           </div>
+        </section>
+
+        <section aria-labelledby="desk" class="col-span-full flex flex-col gap-5">
+          <h2 id="desk" class={heading}>
+            {t.desk}
+          </h2>
+          <dl class="grid gap-y-6 @3xl:grid-cols-3 @3xl:gap-x-10 @3xl:gap-y-8">
+            {desk.map((item) => (
+              <div class="flex flex-col gap-1.5 border-t border-line-strong pt-3.5">
+                <dt class="label text-faint">{item.label[lang]}</dt>
+                <dd class="font-body text-[20px] leading-[1.35] text-text">{item.name[lang]}</dd>
+                <dd class="font-mono text-[12px] tracking-[0.02em] text-muted">{item.detail[lang]}</dd>
+              </div>
+            ))}
+          </dl>
         </section>
 
         <section aria-labelledby="feeds" class="flex flex-col gap-5">

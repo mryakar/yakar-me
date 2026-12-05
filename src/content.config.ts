@@ -168,6 +168,16 @@ const about = defineCollection({
       .refine((item) => item.name !== undefined || item.note !== undefined, {
         message: 'a bag item needs a name or a note',
       }),
+    z
+      .object({
+        id: slug,
+        kind: z.literal('desk'),
+        label: aboutText,
+        name: aboutText,
+        detail: aboutText,
+        position: z.number(),
+      })
+      .strict(),
   ]),
 });
 

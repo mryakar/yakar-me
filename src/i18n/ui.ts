@@ -305,6 +305,7 @@ const en = {
     languages: 'Languages',
     native: 'Native',
     bag: 'Bag',
+    desk: 'Desk',
     bagGroups: { saxophone: 'Saxophone', recording: 'Recording and live', camera: 'Camera' } satisfies Record<
       BagGroup,
       string
@@ -666,6 +667,7 @@ const tr: Dict = {
     languages: 'Diller',
     native: 'Ana dil',
     bag: 'Çanta',
+    desk: 'Masa',
     bagGroups: { saxophone: 'Saksafon', recording: 'Kayıt ve sahne', camera: 'Kamera' },
     feeds: 'Akışlar',
     feedAll: 'Hepsi',
@@ -1029,6 +1031,7 @@ const es: Dict = {
     languages: 'Idiomas',
     native: 'Lengua materna',
     bag: 'Bolsa',
+    desk: 'Escritorio',
     bagGroups: { saxophone: 'Saxofón', recording: 'Grabación y directo', camera: 'Cámara' },
     feeds: 'Feeds',
     feedAll: 'Todo',
