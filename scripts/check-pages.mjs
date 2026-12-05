@@ -1,7 +1,16 @@
 import { spawn } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { launchChrome, waitFor } from './lib/cdp.mjs';
-import { a11yProblems, budgetProblems, kb, shiftProblems, shiftTotal, weigh } from './lib/page-checks.mjs';
+import {
+  BUDGET,
+  MAP_BUDGET,
+  a11yProblems,
+  budgetProblems,
+  kb,
+  shiftProblems,
+  shiftTotal,
+  weigh,
+} from './lib/page-checks.mjs';
 import { sitemapUrls } from './lib/live-checks.mjs';
 import { drain } from './lib/pool.mjs';
 import { localize, locales } from '../src/lib/i18n.ts';
@@ -205,7 +214,7 @@ async function check(tab, { path, view }) {
     ...weigh(requests),
     tiles: requests.filter((r) => new URL(r.url).pathname.startsWith('/tiles/')).length,
   };
-  problems.push(...budgetProblems(where, weight));
+  problems.push(...budgetProblems(where, weight, hasMap.value ? MAP_BUDGET : BUDGET));
   const { result: csp } = await tab.send('Runtime.evaluate', {
     expression: 'window.__cspViolations ?? []',
     returnByValue: true,

@@ -2,6 +2,8 @@ const KB = 1024;
 
 export const BUDGET = { total: 2000 * KB, requests: 30, script: 50 * KB, vendor: 1300 * KB, shift: 0.1 };
 
+export const MAP_BUDGET = { ...BUDGET, total: 2400 * KB, vendor: 1700 * KB };
+
 export const kb = (bytes) => Math.round(bytes / KB);
 
 export function weigh(all) {
