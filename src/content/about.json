@@ -165,5 +165,55 @@
     "label": { "en": "Lens", "tr": "Objektif", "es": "Objetivo" },
     "name": "Fujifilm XF23mmF2.8 R WR",
     "note": { "en": "My only lens.", "tr": "Tek objektifim.", "es": "Mi único objetivo." }
+  },
+  {
+    "id": "computer",
+    "kind": "desk",
+    "label": { "en": "Computer", "tr": "Bilgisayar", "es": "Ordenador" },
+    "name": { "en": "MacBook Pro 14″ · M5 Pro", "tr": "MacBook Pro 14″ · M5 Pro", "es": "MacBook Pro 14″ · M5 Pro" },
+    "detail": {
+      "en": "14.2″ PROLED XDR · 64 GB",
+      "tr": "14,2″ PROLED XDR · 64 GB",
+      "es": "PROLED XDR de 14,2″ · 64 GB"
+    }
+  },
+  {
+    "id": "display",
+    "kind": "desk",
+    "label": { "en": "Display", "tr": "Monitör", "es": "Monitor" },
+    "name": { "en": "ASUS ProArt PA32QCV", "tr": "ASUS ProArt PA32QCV", "es": "ASUS ProArt PA32QCV" },
+    "detail": { "en": "31.5″ · 6K · 6016 × 3384", "tr": "31,5″ · 6K · 6016 × 3384", "es": "31,5″ · 6K · 6016 × 3384" }
+  },
+  {
+    "id": "monitor-arm",
+    "kind": "desk",
+    "label": { "en": "Monitor arm", "tr": "Monitör kolu", "es": "Brazo para monitor" },
+    "name": { "en": "North Bayou F80", "tr": "North Bayou F80", "es": "North Bayou F80" },
+    "detail": { "en": "Gas spring arm", "tr": "Gaz yaylı kol", "es": "Brazo de muelle de gas" }
+  },
+  {
+    "id": "keyboard",
+    "kind": "desk",
+    "label": { "en": "Keyboard", "tr": "Klavye", "es": "Teclado" },
+    "name": {
+      "en": "Apple Magic Keyboard with Touch ID",
+      "tr": "Touch ID’li Apple Magic Keyboard",
+      "es": "Apple Magic Keyboard con Touch ID"
+    },
+    "detail": { "en": "Turkish Q", "tr": "Türkçe Q", "es": "Q turco" }
+  },
+  {
+    "id": "mouse",
+    "kind": "desk",
+    "label": { "en": "Mouse", "tr": "Fare", "es": "Ratón" },
+    "name": { "en": "Logitech MX Master 4", "tr": "Logitech MX Master 4", "es": "Logitech MX Master 4" },
+    "detail": { "en": "Pale Grey", "tr": "Açık gri", "es": "Gris claro" }
+  },
+  {
+    "id": "light",
+    "kind": "desk",
+    "label": { "en": "Light", "tr": "Işık", "es": "Luz" },
+    "name": { "en": "BenQ ScreenBar Halo 2", "tr": "BenQ ScreenBar Halo 2", "es": "BenQ ScreenBar Halo 2" },
+    "detail": { "en": "Monitor light bar", "tr": "Monitör ışık çubuğu", "es": "Barra de luz para monitor" }
   }
 ]
