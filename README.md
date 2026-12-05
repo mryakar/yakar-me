@@ -42,7 +42,7 @@ read credentials, so only I can run a full build; the unit tests run without the
 | `npm run check:audit` | `npm audit` against a dated list of reviewed advisories |
 | `npm run check:live` | Compare the live site with the repository: headers, status codes, email DNS, certificate, `security.txt` |
 | `npm run check:links` | Check outbound links on the live site |
-| `npm run og:render` | Render share images to `public/og/` |
+| `npm run og:render` | Render share images to `public/og/`; without a local Chrome, the manual *Share images* workflow renders the new ones as an artifact |
 | `npm run fonts:subset` | Subset the fonts to the characters the built site uses, into `src/fonts/` |
 
 These need access to the bucket, so only I can run them: `photo:add` (add a photo to a series), `photos:fetch`,

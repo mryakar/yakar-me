@@ -1,0 +1,43 @@
+name: Share images
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+      - run: npm ci
+      - name: Photos from R2
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_READ_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_READ_SECRET_ACCESS_KEY }}
+        run: npm run photos:fetch
+      - run: npm run og:render
+      - name: New images
+        id: new
+        run: |
+          mkdir -p "$RUNNER_TEMP/og"
+          git ls-files --others --exclude-standard -- public/og | xargs -r cp -t "$RUNNER_TEMP/og"
+          count=$(find "$RUNNER_TEMP/og" -type f | wc -l)
+          echo "count=$count" >> "$GITHUB_OUTPUT"
+          echo "$count new share image(s)" >> "$GITHUB_STEP_SUMMARY"
+      - if: steps.new.outputs.count != '0'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: share-images
+          path: ${{ runner.temp }}/og
+          retention-days: 7
+          if-no-files-found: error
