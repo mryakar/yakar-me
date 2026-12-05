@@ -1,6 +1,14 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { BUDGET, a11yProblems, budgetProblems, shiftProblems, shiftTotal, weigh } from '../scripts/lib/page-checks.mjs';
+import {
+  BUDGET,
+  MAP_BUDGET,
+  a11yProblems,
+  budgetProblems,
+  shiftProblems,
+  shiftTotal,
+  weigh,
+} from '../scripts/lib/page-checks.mjs';
 
 const r = (path, type, bytes) => ({ url: `http://localhost:8788${path}`, type, bytes });
 
@@ -28,6 +36,13 @@ test('budgetProblems: sınırda geçer, aşınca her ölçü ayrı yazılır', (
   assert.match(over[1], /31 requests, budget 30/);
   assert.match(over[2], /51 KB of site scripts/);
   assert.match(over[3], /1301 KB of vendored scripts/);
+});
+
+test('budgetProblems: harita sayfası kendi sınırıyla, yalnız toplam ve vendor gevşer', () => {
+  const map = { total: 2310 * 1024, requests: 26, script: 20 * 1024, vendor: 1610 * 1024 };
+  assert.equal(budgetProblems('/photos/map/ (phone)', map).length, 2);
+  assert.deepEqual(budgetProblems('/photos/map/ (phone)', map, MAP_BUDGET), []);
+  assert.deepEqual({ ...MAP_BUDGET, total: BUDGET.total, vendor: BUDGET.vendor }, BUDGET);
 });
 
 const ex = { rule: 'target-size', selector: '.map-marker', until: '2027-04-01', reason: 'equivalent list' };
