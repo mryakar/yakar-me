@@ -18,7 +18,7 @@ Cloudflare Workers. There is no server code.
 
 ## Requirements
 
-- Node 24 (see `.nvmrc`) and npm
+- Node 26 (see `.nvmrc`) and npm
 - Chrome or Chromium for the browser checks (`check:pages`) and share images (`og:render`)
 - Python with fontTools and brotli, in a scratch virtual environment, for the font subsets (`fonts:subset`)
 
