@@ -8,8 +8,8 @@
   },
   "scripts": {
     "dev": "astro dev",
-    "check": "astro check",
-    "build": "astro check && astro build",
+    "check": "astro sync && tsc --noEmit --runExternalCode",
+    "build": "npm run check && astro build",
     "preview": "wrangler dev",
     "format": "prettier --write .",
     "check:audit": "node scripts/audit.mjs",
@@ -42,14 +42,14 @@
     "world-atlas": "^2.0.2"
   },
   "devDependencies": {
-    "@astrojs/check": "^0.9.12",
+    "@astrojs/ts-content-mapper": "^0.2.1",
     "@types/d3-geo": "^3.1.1",
     "@types/topojson-client": "^3.1.5",
     "axe-core": "^4.14.1",
     "prettier": "^3.10.2",
     "prettier-plugin-astro": "^1.1.2",
     "sharp": "^0.35.6",
-    "typescript": "^6.0.3",
+    "typescript": "^7.1.2",
     "wrangler": "^4.171.0"
   },
   "overrides": {

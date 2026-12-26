@@ -31,7 +31,7 @@ read credentials, so only I can run a full build; the unit tests run without the
 |---|---|
 | `npm ci` | Install dependencies from the lockfile |
 | `npm run dev` | Astro development server (`_headers` are not applied) |
-| `npm run check` | Type check (`astro check`) |
+| `npm run check` | Type check (`tsc`, `.astro` files included) |
 | `npm test` | Unit tests (`node --test`, no dependencies) |
 | `npm run build` | Type check and build to `dist/` |
 | `npm run preview` | Serve `dist/` with `wrangler dev`, headers applied (`localhost:8787`) |
