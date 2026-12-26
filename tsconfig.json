@@ -1,5 +1,6 @@
 {
   "extends": "astro/tsconfigs/strict",
+  "compilerOptions": { "noUnusedLocals": true, "noUnusedParameters": true },
   "include": [".astro/types.d.ts", "**/*"],
   "exclude": ["dist", "public/vendor"],
   "contentMappers": [{ "package": "@astrojs/ts-content-mapper", "extensions": [".astro"] }]
